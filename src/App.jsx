@@ -435,7 +435,24 @@ function CaseStudyCard({ setPage, config, index }) {
 }
 
 // Case study configs — easy to edit in one place
+function NavigationHero() {
+  return <div style={{ background: C.lilacBg, borderRadius: 12, padding: "32px 20px", textAlign: "center", color: C.purple }}>
+    <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>Preserve workflow continuity</div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, maxWidth: 660, margin: "auto" }}>
+      {[["Entity Cards", "Search & select"], ["Side Panels", "Consult & explore"], ["Tabs", "Switch & resume"]].map(([title, desc]) => <div key={title} style={{ background: "#fff", border: "1px solid " + C.lilacBorder, borderRadius: 8, padding: "18px 4px" }}><div style={{ fontWeight: 700, fontSize: 14 }}>{title}</div><div style={{ fontSize: 11, marginTop: 8 }}>{desc}</div></div>)}
+    </div>
+  </div>;
+}
+
 export const CASE_STUDIES = [
+  {
+    targetPage: "navigation-study",
+    title: "Navigation & Interaction",
+    description: "Simplifying everyday interactions and preserving the user's working context.",
+    tags: ["Interaction Design", "UX Strategy", "Workflow Design"],
+    imageComponent: NavigationHero,
+    frame: false,
+  },
   {
     targetPage: "pathfinder",
     title: "PathFinder",
