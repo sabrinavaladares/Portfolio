@@ -188,7 +188,7 @@ function Nav({ page, setPage }) {
   const nameColor = isWork ? "#ffffff" : C.ink;
   const subtitleColor = isWork ? "rgba(255,255,255,0.72)" : "#555";
   const activeLinkColor = isWork ? "#ffffff" : C.ink;
-  const inactiveLinkColor = isWork ? "rgba(255,255,255,0.6)" : C.faint;
+  const inactiveLinkColor = isWork ? "rgba(255,255,255,0.6)" : "#2D2D31";
 
   // Close menu when route changes
   useEffect(() => { setMenuOpen(false); }, [page]);
@@ -259,7 +259,7 @@ function Nav({ page, setPage }) {
             {links.map(([id, label]) => {
               const isActive = isLinkActive(id);
               return (
-                <button key={id} onClick={() => handleNavClick(id)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, fontFamily: "sans-serif", color: isActive ? activeLinkColor : inactiveLinkColor, fontWeight: isActive ? 600 : 400, borderBottom: isActive ? "2px solid " + C.neon : "2px solid transparent", paddingBottom: 4, transition: "color 0.25s ease, border-color 0.25s ease" }}>
+                <button key={id} onClick={() => handleNavClick(id)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, fontFamily: "sans-serif", color: isActive ? activeLinkColor : inactiveLinkColor, fontWeight: isActive ? 600 : 500, borderBottom: isActive ? "2px solid " + C.neon : "2px solid transparent", paddingBottom: 4, transition: "color 0.25s ease, border-color 0.25s ease" }}>
                   {label}
                 </button>
               );
@@ -289,7 +289,7 @@ function Nav({ page, setPage }) {
 
       {/* Mobile dropdown menu — dark purple background, white text */}
       {isMobile && menuOpen && (
-        <div style={{ position: "absolute", top: 64, left: 0, right: 0, background: C.purpleDark, borderBottom: "1px solid rgba(255,255,255,0.12)", padding: "8px 0 12px", animation: "navSlideDown 0.2s ease-out", boxShadow: "0 8px 24px rgba(0,0,0,0.18)" }}>
+        <div style={{ position: "absolute", top: 64, left: 0, right: 0, background: isWork ? C.purpleDark : C.bg, borderBottom: "1px solid rgba(255,255,255,0.12)", padding: "8px 0 12px", animation: "navSlideDown 0.2s ease-out", boxShadow: "0 8px 24px rgba(0,0,0,0.18)" }}>
           <style>{`@keyframes navSlideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
           {links.map(([id, label]) => {
             const isActive = isLinkActive(id);
@@ -305,7 +305,7 @@ function Nav({ page, setPage }) {
                   cursor: "pointer",
                   fontSize: 16,
                   fontFamily: "sans-serif",
-                  color: isActive ? "#ffffff" : "rgba(255,255,255,0.65)",
+                  color: isWork ? (isActive ? "#ffffff" : "rgba(255,255,255,0.65)") : "#2D2D31",
                   fontWeight: isActive ? 600 : 400,
                   padding: "14px 24px",
                   textAlign: "left",
@@ -482,6 +482,7 @@ function HomePage({ setPage }) {
   const scrollToWork = () => document.getElementById("work")?.scrollIntoView({behavior: "smooth", block: "start"});
   return (
     <main style={{paddingTop: 64, overflowX: "hidden"}}>
+      <style>{`@keyframes selectedWorkBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } } .selected-work-arrow { display: inline-block; animation: selectedWorkBounce 1.6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .selected-work-arrow { animation: none; } }`}</style>
       <section style={{...shell, paddingTop: isMobile ? 48 : 112, paddingBottom: isMobile ? 32 : 40, minHeight: isMobile ? undefined : "calc(100vh - 64px)", display: "flex", flexDirection: "column", justifyContent: "space-between", borderBottom: "1px solid " + C.border}}>
         <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 882fr) minmax(0, 350fr)", gap: isMobile ? 32 : "6.09756%", alignItems: "start"}}>
           <div>
@@ -495,7 +496,7 @@ function HomePage({ setPage }) {
             <img src="https://sabrinavaladares.github.io/portfolio-images/1516535750515.jpeg" alt="Sabrina Valadares" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top",display:"block"}}/>
           </div>
         </div>
-        <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:12}}>Selected work <span aria-hidden="true">↓</span></button>
+        <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:12}}>Selected work <span className="selected-work-arrow" aria-hidden="true">↓</span></button>
       </section>
       <section id="work" style={{...shell,scrollMarginTop:80,paddingTop:isMobile?40:80,paddingBottom:isMobile?48:112,display:"flex",flexDirection:"column",gap:80}}>
         {[0,1,2].map(row => <div key={row} style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:"flex-start",gap:isMobile?48:0}}>
