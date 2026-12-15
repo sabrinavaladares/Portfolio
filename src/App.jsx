@@ -504,7 +504,7 @@ function HomePage({ setPage }) {
             const wide = row%2===0 ? col===0 : col===1;
             const ImageComponent=cs.imageComponent;
             const content=<><div style={{aspectRatio:wide?"720 / 520":"1 / 1",boxSizing:"border-box",padding:"0 24px",borderRadius:16,overflow:"hidden",background:cs.targetPage==="pathfinder"?C.purple:"#d9d9d9",display:"flex",alignItems:"center",justifyContent:"center"}}>
-              {cs.image?<img src={cs.image} alt="" style={{width:"100%",height:"100%",objectFit:"contain",display:"block"}}/>:ImageComponent?<div style={{width:"100%",minWidth:0}}><ImageComponent/></div>:null}
+              {cs.image?<img src={cs.image} alt="" style={{width:"100%",height:"auto",maxHeight:"100%",objectFit:"contain",borderRadius:8,display:"block"}}/>:ImageComponent?<div style={{width:"100%",minWidth:0}}><ImageComponent/></div>:null}
             </div><h3 style={{fontSize:24,fontWeight:600,lineHeight:"32px",margin:"16px 0 4px"}}>{cs.title}</h3>{cs.description&&<p style={{fontSize:16,lineHeight:"24px",margin:0,color:C.muted}}>{cs.description}</p>}</>;
             return <article key={row*2+col} style={{width:isMobile?"100%":wide?"54.87805%":"32.77439%",minWidth:0}}>{cs.targetPage?<button onClick={()=>setPage(cs.targetPage)} style={{display:"block",width:"100%",padding:0,border:0,background:"none",color:"inherit",font:"inherit",textAlign:"left",cursor:"pointer"}}>{content}</button>:content}</article>;
           })}
