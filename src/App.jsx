@@ -246,7 +246,7 @@ function Nav({ page, setPage }) {
   const iconHover = isWork ? "#ffffff" : C.ink;
 
   return (
-    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: navBg, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: navBorder, transition: "background 0.25s ease, border-color 0.25s ease" }}>
+    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: navBg, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: page === "home" ? "none" : navBorder, transition: "background 0.25s ease, border-color 0.25s ease" }}>
       <div style={{ maxWidth: page === "home" ? 1360 : 1280, margin: "0 auto", padding: page === "home" ? "0 24px" : isMobile ? "0 20px" : "0 60px", display: "flex", justifyContent: "space-between", alignItems: "center", height: 64, boxSizing: "border-box", width: "100%", gap: 12 }}>
         <button onClick={() => setPage("home")} style={{ background: "none", border: "none", cursor: "pointer", fontFamily: "sans-serif", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 1, padding: 0, minWidth: 0, flex: isMobile ? "1 1 auto" : "0 0 auto", textAlign: "left" }}>
           <span style={{ color: nameColor, fontWeight: 700, fontSize: isMobile ? 14 : 15, lineHeight: 1.2, transition: "color 0.25s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>Sabrina Valadares</span>
@@ -483,7 +483,7 @@ function HomePage({ setPage }) {
   return (
     <main style={{paddingTop: 64, overflowX: "hidden"}}>
       <style>{`@keyframes selectedWorkBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } } .selected-work-arrow { display: inline-block; animation: selectedWorkBounce 1.6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .selected-work-arrow { animation: none; } }`}</style>
-      <section style={{...shell, paddingTop: isMobile ? 48 : 112, paddingBottom: isMobile ? 32 : 40, minHeight: isMobile ? undefined : "calc(100vh - 64px)", display: "flex", flexDirection: "column", justifyContent: "space-between", borderBottom: "1px solid " + C.border}}>
+      <section style={{...shell, paddingTop: isMobile ? 48 : 112, paddingBottom: isMobile ? 32 : 40, minHeight: isMobile ? undefined : "calc(100vh - 64px)", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
         <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 882fr) minmax(0, 350fr)", gap: isMobile ? 32 : "6.09756%", alignItems: "start"}}>
           <div>
             <h1 style={{fontSize: isMobile ? 40 : "clamp(44px, 5.3vw, 72px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: -1, margin: 0}}>Bringing clarity<br/>to complex products</h1>
@@ -498,7 +498,7 @@ function HomePage({ setPage }) {
         </div>
         <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:6}}>Selected work <span className="selected-work-arrow" aria-hidden="true">↓</span></button>
       </section>
-      <section id="work" style={{...shell,scrollMarginTop:80,paddingTop:isMobile?40:80,paddingBottom:isMobile?48:112,display:"flex",flexDirection:"column",gap:80}}>
+      <section id="work" style={{...shell,scrollMarginTop:64,paddingTop:isMobile?24:40,paddingBottom:isMobile?48:112,display:"flex",flexDirection:"column",gap:80}}>
         {[0,1,2].map(row => <div key={row} style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:"flex-start",gap:isMobile?48:0}}>
           {projects.slice(row*2,row*2+2).map((cs,col)=>{
             const wide = row%2===0 ? col===0 : col===1;
