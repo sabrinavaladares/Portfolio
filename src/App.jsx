@@ -496,7 +496,7 @@ function HomePage({ setPage }) {
             <img src="https://sabrinavaladares.github.io/portfolio-images/1516535750515.jpeg" alt="Sabrina Valadares" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top",display:"block"}}/>
           </div>
         </div>
-        <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:12}}>Selected work <span className="selected-work-arrow" aria-hidden="true">↓</span></button>
+        <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:6}}>Selected work <span className="selected-work-arrow" aria-hidden="true">↓</span></button>
       </section>
       <section id="work" style={{...shell,scrollMarginTop:80,paddingTop:isMobile?40:80,paddingBottom:isMobile?48:112,display:"flex",flexDirection:"column",gap:80}}>
         {[0,1,2].map(row => <div key={row} style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:"flex-start",gap:isMobile?48:0}}>
