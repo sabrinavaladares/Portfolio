@@ -969,11 +969,12 @@ export default function CaseStudy({ setPage }) {
             The audit revealed clear patterns. A set of structural improvements had the highest impact on usability, navigation clarity, and information hierarchy across the entire platform.
           </p>
 
+          <button onClick={() => setPage("navigation-study")} style={{ background: C.purple, color: "#fff", border: 0, borderRadius: 50, padding: "14px 26px", fontSize: 15, cursor: "pointer" }}>
+            Explore navigation decisions →
+          </button>
+
           <Carousel slides={[
-            { title: "Navigation in Tabs", description: "Improved the overall navigation by letting users open multiple views and switch between them easily.", videoUrl: "https://res.cloudinary.com/diso2uvpx/video/upload/f_auto,q_auto/v1777469464/Nav_Tabs_umzx67.mp4" },
-            { title: "Information Hierarchy", description: "Restructured every screen around what matters most. The header shows the most important information — contract status, client. An expandable details panel keeps extra information one click away, never cluttering the view. Tabs and sub-tabs group content by topic, replacing the overwhelming row of same-level tabs from the legacy interface. And a dedicated \"Situation as of\" section highlights performance and key metrics.", videoUrl: "https://res.cloudinary.com/diso2uvpx/video/upload/f_auto,q_auto/v1777532957/Information_Architecture_lhkiqu.mp4" },
-            { title: "Entity Cards", description: "Designed a unified card pattern for every entity — clients, contracts, claims. From a single card, users can search, browse suggestions, create new entries, preview details, or open the full entity view in a new tab.", videoUrl: "https://res.cloudinary.com/diso2uvpx/video/upload/f_auto,q_auto/v1777473508/Entity_Cards_u9umbn.mp4" },
-            { title: "Side Panel", description: "Introduced a contextual side panel for secondary actions and details, keeping the main content in focus while reducing screen switching.", videoUrl: "https://res.cloudinary.com/diso2uvpx/video/upload/v1777553073/Side_Panel_f0ylzs.mov" },
+            { title: "Information Hierarchy", description: "Restructured screens around essential information, with additional details available on demand.", videoUrl: "https://res.cloudinary.com/diso2uvpx/video/upload/f_auto,q_auto/v1777532957/Information_Architecture_lhkiqu.mp4" },
           ]} />
         </div>
 
