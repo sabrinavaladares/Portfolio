@@ -481,12 +481,12 @@ function HomePage({ setPage }) {
   const shell = {maxWidth: 1360, margin: "0 auto", padding: "0 24px", width: "100%", boxSizing: "border-box"};
   const scrollToWork = () => document.getElementById("work")?.scrollIntoView({behavior: "smooth", block: "start"});
   return (
-    <main style={{paddingTop: 64, overflowX: "hidden", fontFamily: "Inter, sans-serif"}}>
+    <main style={{paddingTop: 64, overflowX: "hidden"}}>
       <style>{`@keyframes selectedWorkBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } } .selected-work-arrow { display: inline-block; animation: selectedWorkBounce 1.6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .selected-work-arrow { animation: none; } }`}</style>
       <section style={{...shell, paddingTop: isMobile ? 48 : 112, paddingBottom: isMobile ? 32 : 40, minHeight: isMobile ? undefined : "calc(100vh - 64px)", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
         <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 882fr) minmax(0, 350fr)", gap: isMobile ? 32 : "6.09756%", alignItems: "start"}}>
           <div>
-            <h1 style={{fontSize: isMobile ? 40 : "clamp(44px, 5.3vw, 72px)", fontFamily: "Newsreader, Georgia, serif", fontWeight: 400, lineHeight: 1.1944, letterSpacing: 0, margin: 0}}>Bringing clarity<br/>to complex products</h1>
+            <h1 style={{fontSize: isMobile ? 40 : "clamp(44px, 5.3vw, 72px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: -1, margin: 0}}>Bringing clarity<br/>to complex products</h1>
             <p style={{fontSize: isMobile ? 16 : 20, lineHeight: 1.65, maxWidth: 640, margin: "40px 0 0", color: C.ink}}>Hello, I'm Sabrina. My work reduces ambiguity, aligns teams around shared design decisions, and creates scalable foundations that improve both the user experience and the way designers work.</p>
             <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", columnGap: 48, maxWidth: 640, marginTop: 40}}>
               {["Experience: 8 years", "Based in: Marseille, France"].map((v,i) => <div key={v} style={{padding: "12px 0", borderBottom: "none", fontSize: 16, lineHeight: 1.5}}>{v}</div>)}
