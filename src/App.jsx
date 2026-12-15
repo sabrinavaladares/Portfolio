@@ -489,7 +489,7 @@ function HomePage({ setPage }) {
             <h1 style={{fontSize: isMobile ? 40 : "clamp(44px, 5.3vw, 72px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: -1, margin: 0}}>Bringing clarity<br/>to complex products</h1>
             <p style={{fontSize: isMobile ? 16 : 20, lineHeight: 1.65, maxWidth: 640, margin: "40px 0 0", color: C.ink}}>Hello, I'm Sabrina. My work reduces ambiguity, aligns teams around shared design decisions, and creates scalable foundations that improve both the user experience and the way designers work.</p>
             <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", columnGap: 48, maxWidth: 640, marginTop: 40}}>
-              {["Role: Lead Product Designer", "Experience: 8 years", "Based in: Marseille, France", "Company: DXC Technology"].map((v,i) => <div key={v} style={{padding: "12px 0", borderBottom: i < 2 || isMobile && i < 3 ? "1px solid " + C.border : "none", fontSize: 16, lineHeight: 1.5}}>{v}</div>)}
+              {["Experience: 8 years", "Based in: Marseille, France"].map((v,i) => <div key={v} style={{padding: "12px 0", borderBottom: "none", fontSize: 16, lineHeight: 1.5}}>{v}</div>)}
             </div>
           </div>
           <div style={{aspectRatio: "350 / 436", borderRadius: 16, background: "#d9d9d9", overflow: "hidden", width: "100%", maxWidth: 350}}>
