@@ -92,7 +92,7 @@ function StudyTemplate({ title, intro, role, problem, approach, decisions, impac
   </main>;
 }
 export default function NavigationStudy({ setPage }) {
-  return <StudyTemplate setPage={setPage} title="Improving Navigation & Interaction"
+  return <StudyTemplate setPage={setPage} title="Improving Navigation"
     intro="Preserving the user's working context across complex insurance workflows."
     role="As a Product Designer, I owned key interaction decisions, combining user research, legacy analysis, pattern definition and stakeholder alignment."
     problem={<><Copy>User interviews revealed frequent interruptions when retrieving documents or related entities. My legacy audit exposed the same issue in everyday selections: choosing a distributor, a product and a person required three separate advanced searches.</Copy><LegacyFlow/></>}
