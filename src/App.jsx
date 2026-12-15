@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import CaseStudy from "./case-study";
+import NavigationStudy from "./navigation-study";
 import DataLibrary, { DataLibraryHero } from "./data-library";
 import SelectedWork from "./selected-work";
 import CategoryPage, { CATEGORY_PAGES } from "./category-page";
@@ -181,7 +182,7 @@ function Nav({ page, setPage }) {
   const isMobile = useIsMobile();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const isWork = page === "pathfinder" || page === "datalibrary";
+  const isWork = page === "pathfinder" || page === "datalibrary" || page === "navigation-study";
   const navBg = isWork ? "rgba(61, 47, 122, 0.92)" : C.bg + "f0";
   const navBorder = isWork ? "1px solid rgba(255,255,255,0.12)" : "1px solid " + C.border;
   const nameColor = isWork ? "#ffffff" : C.ink;
@@ -637,6 +638,7 @@ export default function App() {
       {page === "home" && <HomePage setPage={setPage} />}
       {page === "about" && <AboutPage />}
       {page === "pathfinder" && <CaseStudy setPage={setPage} />}
+      {page === "navigation-study" && <NavigationStudy setPage={setPage} />}
       {page === "datalibrary" && <DataLibrary setPage={setPage} />}
       {CATEGORY_PAGES[page] && <CategoryPage data={CATEGORY_PAGES[page]} setPage={setPage} />}
       <ContactBar />
