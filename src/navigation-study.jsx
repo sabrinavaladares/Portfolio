@@ -4,7 +4,7 @@ const C = { ink: "#1a1a1a", muted: "#555", border: "#E4E2DA", purple: "#3d2f7a",
 
 function Section({ title, children }) {
   return <section style={{ borderTop: "1px solid " + C.border, padding: "32px 0" }}>
-    <h2 style={{ fontSize: 28, margin: "0 0 16px", color: C.ink }}>{title}</h2>{children}
+    <h2 style={{ fontFamily: "Newsreader, Georgia, serif", fontWeight: 400, fontSize: 44, lineHeight: "56px", margin: "0 0 16px", color: C.ink }}>{title}</h2>{children}
   </section>;
 }
 function Copy({ children }) {
@@ -79,15 +79,15 @@ function Decision({ title, decision, reasoning, children, video, alignment, outc
 }
 function StudyTemplate({ title, intro, role, problem, approach, decisions, impact, reflection, setPage }) {
   const mobile = useIsMobile();
-  return <main style={{ maxWidth: 980, margin: "0 auto", padding: mobile ? "96px 24px 56px" : "112px 60px 80px", boxSizing: "border-box" }}>
+  return <main style={{ fontFamily: "Inter, sans-serif", maxWidth: 980, margin: "0 auto", padding: mobile ? "96px 24px 56px" : "112px 60px 80px", boxSizing: "border-box" }}>
     <button onClick={()=>setPage("home")} style={{ background:"none", border:0, padding:0, cursor:"pointer", color:C.muted, marginBottom:28 }}>← Back to work</button>
-    <h1 style={{ fontSize: mobile ? 36 : 50, lineHeight:1.1, margin:"0 0 16px", letterSpacing:-0.8 }}>{title}</h1>
+    <h1 style={{ fontFamily:"Newsreader, Georgia, serif", fontWeight:400, fontSize: mobile ? 40 : 72, lineHeight:1.1944, margin:"0 0 16px", letterSpacing:0 }}>{title}</h1>
     <Copy>{intro}</Copy>
-    <Section title="My role & contribution"><Copy>{role}</Copy></Section>
-    <Section title="The problem">{problem}</Section>
-    <Section title="My approach">{approach}</Section>
-    <Section title="Key decisions & design solutions">{decisions.map(d=><Decision key={d.title} {...d}/>)}</Section>
-    {impact && <Section title="Overall impact">{impact}</Section>}
+    <Section title="My Role and Contribution"><Copy>{role}</Copy></Section>
+    <Section title="The Problem">{problem}</Section>
+    <Section title="My Approach">{approach}</Section>
+    <Section title="Key Decisions and Design Solutions">{decisions.map(d=><Decision key={d.title} {...d}/>)}</Section>
+    {impact && <Section title="Overall Impact">{impact}</Section>}
     {reflection && <Section title="Reflection">{reflection}</Section>}
   </main>;
 }
