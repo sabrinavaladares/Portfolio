@@ -223,14 +223,16 @@ function Nav({ page, setPage }) {
   };
 
   const handleNavClick = (id) => {
-    if (id === "work") handleWorkClick();
+    setMenuOpen(false);
+    if (id === "contact") window.location.href = "mailto:sabrina.valadares@gmail.com";
+    else if (id === "work") handleWorkClick();
     else setPage(id);
   };
 
   const links = [
-    ["home", "Home"],
     ["work", "Work"],
     ["about", "About"],
+    ["contact", "Contact"],
   ];
 
   // Active state — Work is "active" when on either case study
@@ -245,10 +247,10 @@ function Nav({ page, setPage }) {
 
   return (
     <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: navBg, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: navBorder, transition: "background 0.25s ease, border-color 0.25s ease" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 20px" : "0 60px", display: "flex", justifyContent: "space-between", alignItems: "center", height: 64, boxSizing: "border-box", width: "100%", gap: 12 }}>
+      <div style={{ maxWidth: page === "home" ? 1360 : 1280, margin: "0 auto", padding: page === "home" ? "0 24px" : isMobile ? "0 20px" : "0 60px", display: "flex", justifyContent: "space-between", alignItems: "center", height: 64, boxSizing: "border-box", width: "100%", gap: 12 }}>
         <button onClick={() => setPage("home")} style={{ background: "none", border: "none", cursor: "pointer", fontFamily: "sans-serif", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 1, padding: 0, minWidth: 0, flex: isMobile ? "1 1 auto" : "0 0 auto", textAlign: "left" }}>
           <span style={{ color: nameColor, fontWeight: 700, fontSize: isMobile ? 14 : 15, lineHeight: 1.2, transition: "color 0.25s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>Sabrina Valadares</span>
-          <span style={{ fontSize: isMobile ? 11 : 13, color: subtitleColor, fontWeight: 400, lineHeight: 1.3, transition: "color 0.25s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>Brazilian designer based in France</span>
+          <span style={{ fontSize: isMobile ? 11 : 13, color: subtitleColor, fontWeight: 400, lineHeight: 1.3, transition: "color 0.25s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>Lead Designer @ DXC Technology</span>
         </button>
 
         {/* Desktop: links + (floating ContactBar handles icons) */}
@@ -447,10 +449,10 @@ function NavigationHero() {
 export const CASE_STUDIES = [
   {
     targetPage: "navigation-study",
-    title: "Navigation & Interaction",
+    title: "Improving Navigation",
     description: "Simplifying everyday interactions and preserving the user's working context.",
     tags: ["Interaction Design", "UX Strategy", "Workflow Design"],
-    imageComponent: NavigationHero,
+    image: null,
     frame: false,
   },
   {
@@ -475,91 +477,39 @@ export const CASE_STUDIES = [
 
 function HomePage({ setPage }) {
   const isMobile = useIsMobile();
-  const shell = useShell();
-
+  const projects = ["pathfinder", "navigation-study", "datalibrary"].map(id => CASE_STUDIES.find(cs => cs.targetPage === id)).concat(Array.from({length: 3}, () => ({title: "Case Study"})));
+  const shell = {maxWidth: 1360, margin: "0 auto", padding: "0 24px", width: "100%", boxSizing: "border-box"};
+  const scrollToWork = () => document.getElementById("work")?.scrollIntoView({behavior: "smooth", block: "start"});
   return (
-    <div style={{ paddingTop: 64, overflowX: "hidden" }}>
-      <div style={{ background: C.bg, minHeight: isMobile ? "auto" : HERO_MIN_HEIGHT, display: "flex", flexDirection: "column" }}>
-        <div style={{ flex: 1, display: "flex", alignItems: "center" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "0 24px" : "60px 60px", boxSizing: "border-box", width: "100%" }}>
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 340px", gap: isMobile ? 20 : 80, alignItems: "center" }}>
-              {/* Text first on both — on mobile, photo follows underneath */}
-              <div style={{ paddingTop: isMobile ? 24 : 0 }}>
-                <h1 style={{ fontSize: isMobile ? 40 : 72, fontWeight: 800, margin: "0 0 20px", color: C.ink, lineHeight: 1.1, letterSpacing: isMobile ? -0.5 : -1 }}>
-                  Designer.<br />Systems Thinker.<br />Foundation Builder.
-                </h1>
-                <p style={{ margin: "0 0 16px", color: "#555", fontSize: isMobile ? 16 : 18, lineHeight: 1.7, maxWidth: 540 }}>
-                  Hello, I’m Sabrina. I’m a Senior Product Designer with 8 years of experience simplifying complex user journeys in a B2B insurance platform spanning multiple insurance lines and countries. 
-                </p>
-                <p style={{ margin: 0, color: "#555", fontSize: isMobile ? 16 : 18, lineHeight: 1.7, maxWidth: 540 }}>
-                  I combine hands-on product design with building reusable patterns, frameworks, and design systems that help other designers work more effectively. Through design reviews, mentoring, and shared standards, I keep quality and consistency high across the product.
-                </p>
-              </div>
-
-              <div style={{ position: "relative", maxWidth: isMobile ? 170 : "none", width: "100%", margin: isMobile ? "0 auto 16px" : 0 }}>
-                <div style={{ width: "100%", aspectRatio: "3/4", borderRadius: 20, overflow: "hidden", background: C.lilacBg }}>
-                  <img src="https://sabrinavaladares.github.io/portfolio-images/1516535750515.jpeg" alt="Sabrina Valadares" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
-                </div>
-                <div style={{ position: "absolute", bottom: -12, right: -12, width: isMobile ? 50 : 80, height: isMobile ? 50 : 80, borderRadius: 12, background: "#FFD230", zIndex: -1 }} />
-              </div>
+    <main style={{paddingTop: 64, overflowX: "hidden"}}>
+      <section style={{...shell, paddingTop: isMobile ? 48 : 112, paddingBottom: isMobile ? 32 : 40, minHeight: isMobile ? undefined : "calc(100vh - 64px)", display: "flex", flexDirection: "column", justifyContent: "space-between", borderBottom: "1px solid " + C.border}}>
+        <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 882fr) minmax(0, 350fr)", gap: isMobile ? 32 : "6.09756%", alignItems: "start"}}>
+          <div>
+            <h1 style={{fontSize: isMobile ? 40 : "clamp(44px, 5.3vw, 72px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: -1, margin: 0}}>Bringing clarity<br/>to complex products</h1>
+            <p style={{fontSize: isMobile ? 16 : 20, lineHeight: 1.65, maxWidth: 640, margin: "40px 0 0", color: C.ink}}>Hello, I'm Sabrina. My work reduces ambiguity, aligns teams around shared design decisions, and creates scalable foundations that improve both the user experience and the way designers work.</p>
+            <div style={{display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", columnGap: 48, maxWidth: 640, marginTop: 40}}>
+              {["Role: Lead Product Designer", "Experience: 8 years", "Based in: Marseille, France", "Company: DXC Technology"].map((v,i) => <div key={v} style={{padding: "12px 0", borderBottom: i < 2 || isMobile && i < 3 ? "1px solid " + C.border : "none", fontSize: 16, lineHeight: 1.5}}>{v}</div>)}
             </div>
           </div>
-        </div>
-
-        <Divider />
-
-        <div style={{ width: "100%" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "8px 24px 24px" : "24px 60px", boxSizing: "border-box", width: "100%" }}>
-            {isMobile ? (
-              <div>
-                {[
-                  { label: "Role", value: "Senior Product Designer" },
-                  { label: "Experience", value: "8 years" },
-                  { label: "Company", value: "DXC Technology" },
-                ].map((item, i, arr) => (
-                  <div key={item.label} style={{ display: "grid", gridTemplateColumns: "92px 1fr", gap: 12, padding: "12px 0", borderBottom: i < arr.length - 1 ? "1px solid " + C.border : "none", alignItems: "baseline" }}>
-                    <div style={{ fontSize: 13, color: "#555", letterSpacing: 2, textTransform: "uppercase", fontWeight: 500 }}>{item.label}</div>
-                    <div style={{ fontSize: 15, color: C.ink, fontWeight: 400, lineHeight: 1.4 }}>{item.value}</div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 40 }}>
-                {[
-                  { label: "Role", value: "Senior Product Designer" },
-                  { label: "Experience", value: "8 years" },
-                  { label: "Company", value: "DXC Technology" },
-                ].map((item, i) => (
-                  <div key={item.label} style={{ paddingRight: 40, borderRight: i < 2 ? "1px solid " + C.border : "none" }}>
-                    <div style={{ fontSize: 13, color: "#555", letterSpacing: 2, textTransform: "uppercase", marginBottom: 3 }}>{item.label}</div>
-                    <div style={{ fontSize: 15, color: C.ink, fontWeight: 500 }}>{item.value}</div>
-                  </div>
-                ))}
-              </div>
-            )}
+          <div style={{aspectRatio: "350 / 436", borderRadius: 16, background: "#d9d9d9", overflow: "hidden", width: "100%", maxWidth: 350}}>
+            <img src="https://sabrinavaladares.github.io/portfolio-images/1516535750515.jpeg" alt="Sabrina Valadares" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top",display:"block"}}/>
           </div>
         </div>
-      </div>
-
-      <Divider />
-
-      <div style={{ background: C.bg }} id="work">
-        <div style={shell}>
-          <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? 80 : 140 }}>
-            {CASE_STUDIES.map((cs, idx) => (
-              <CaseStudyCard key={cs.targetPage} setPage={setPage} config={cs} index={idx} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {false && (
-        <>
-          <Divider />
-          <SelectedWork setPage={setPage} />
-        </>
-      )}
-    </div>
+        <button onClick={scrollToWork} style={{alignSelf:"flex-start",marginTop:48,padding:0,border:0,background:"none",font:"inherit",fontWeight:600,cursor:"pointer",color:C.ink,display:"flex",alignItems:"center",gap:12}}>Selected work <span aria-hidden="true">↓</span></button>
+      </section>
+      <section id="work" style={{...shell,scrollMarginTop:80,paddingTop:isMobile?40:80,paddingBottom:isMobile?48:112,display:"flex",flexDirection:"column",gap:80}}>
+        {[0,1,2].map(row => <div key={row} style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:"flex-start",gap:isMobile?48:0}}>
+          {projects.slice(row*2,row*2+2).map((cs,col)=>{
+            const wide = row%2===0 ? col===0 : col===1;
+            const ImageComponent=cs.imageComponent;
+            const content=<><div style={{aspectRatio:wide?"720 / 520":"1 / 1",borderRadius:16,overflow:"hidden",background:"#d9d9d9",display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {cs.image?<img src={cs.image} alt="" style={{width:"100%",height:"100%",objectFit:"contain",display:"block"}}/>:ImageComponent?<div style={{width:"100%",minWidth:0}}><ImageComponent/></div>:null}
+            </div><h3 style={{fontSize:24,fontWeight:600,lineHeight:"32px",margin:"16px 0 4px"}}>{cs.title}</h3>{cs.description&&<p style={{fontSize:16,lineHeight:"24px",margin:0,color:C.muted}}>{cs.description}</p>}</>;
+            return <article key={row*2+col} style={{width:isMobile?"100%":wide?"54.87805%":"32.77439%",minWidth:0}}>{cs.targetPage?<button onClick={()=>setPage(cs.targetPage)} style={{display:"block",width:"100%",padding:0,border:0,background:"none",color:"inherit",font:"inherit",textAlign:"left",cursor:"pointer"}}>{content}</button>:content}</article>;
+          })}
+        </div>)}
+      </section>
+    </main>
   );
 }
 
