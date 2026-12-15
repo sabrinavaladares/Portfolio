@@ -80,7 +80,7 @@ function Decision({ title, decision, reasoning, children, video, alignment, outc
 function StudyTemplate({ title, intro, role, problem, approach, decisions, impact, reflection, setPage }) {
   const mobile = useIsMobile();
   return <main style={{ maxWidth: 980, margin: "0 auto", padding: mobile ? "96px 24px 56px" : "112px 60px 80px", boxSizing: "border-box" }}>
-    <button onClick={()=>setPage("pathfinder")} style={{ background:"none", border:0, padding:0, cursor:"pointer", color:C.muted, marginBottom:28 }}>← Back to PathFinder</button>
+    <button onClick={()=>setPage("home")} style={{ background:"none", border:0, padding:0, cursor:"pointer", color:C.muted, marginBottom:28 }}>← Back to work</button>
     <h1 style={{ fontSize: mobile ? 36 : 50, lineHeight:1.1, margin:"0 0 16px", letterSpacing:-0.8 }}>{title}</h1>
     <Copy>{intro}</Copy>
     <Section title="My role & contribution"><Copy>{role}</Copy></Section>
